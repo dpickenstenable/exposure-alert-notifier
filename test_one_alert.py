@@ -21,8 +21,8 @@ print()
 # SMTP Configuration
 SMTP_HOST = os.environ.get('SMTP_HOST', 'smtp.gmail.com')
 SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
-SMTP_USERNAME = os.environ.get('SMTP_USERNAME', 'dpickens@tenable.com')
-SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', 'xheqwsuxgioyadxq')
+SMTP_USERNAME = os.environ.get('SMTP_USERNAME', 'youremail@gmail.com')
+SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', 'yoursmtppassword')
 SMTP_FROM = SMTP_USERNAME
 SMTP_TO = SMTP_USERNAME
 
