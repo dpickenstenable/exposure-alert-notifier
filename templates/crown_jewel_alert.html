@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+        .content {
+            padding: 30px 20px;
+            background: #ffffff;
+        }
+        .crown-banner {
+            background: #fff9c4;
+            border: 2px solid #fbc02d;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .crown-banner h2 {
+            margin: 0 0 10px 0;
+            color: #f57f17;
+            font-size: 24px;
+        }
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .metric-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #d32f2f;
+        }
+        .metric-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+        .metric-value.asset-name {
+            font-size: 18px;
+            word-break: break-word;
+        }
+        .section {
+            margin: 30px 0;
+        }
+        .section h3 {
+            color: #d32f2f;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .detail-table tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .detail-table td {
+            padding: 12px 8px;
+        }
+        .detail-table td:first-child {
+            font-weight: 600;
+            color: #666;
+            width: 40%;
+        }
+        .impact-box {
+            background: #ffebee;
+            border-left: 4px solid #d32f2f;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .impact-box h4 {
+            margin-top: 0;
+            color: #d32f2f;
+        }
+        .action-steps {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .action-steps h4 {
+            margin-top: 0;
+            color: #1976d2;
+        }
+        .action-steps ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .action-steps li {
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+        .button-group {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .button {
+            display: inline-block;
+            background: #d32f2f;
+            color: white;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 5px;
+        }
+        .button-secondary {
+            background: #1976d2;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚠️ URGENT: Critical Vulnerability on Crown Jewel Asset</h1>
+        <p style="margin: 10px 0 0 0; opacity: 0.95;">High-Value Asset Requires Immediate Attention</p>
+    </div>
+
+    <div class="content">
+        <div class="crown-banner">
+            <h2>👑 Crown Jewel Asset Alert</h2>
+            <p style="margin: 0; color: #f57f17; font-weight: 600;">
+                This asset is classified as a Crown Jewel (AES > 900). Compromise of this system would have severe business impact.
+            </p>
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-label">Asset Name</div>
+                <div class="metric-value asset-name">{{asset_name}}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">AES Score</div>
+                <div class="metric-value">{{aes}}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">ACR Rating</div>
+                <div class="metric-value">{{acr}}/10</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Severity</div>
+                <div class="metric-value" style="font-size: 24px;">CRITICAL</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Vulnerability Information</h3>
+            <table class="detail-table">
+                <tr>
+                    <td>Plugin ID</td>
+                    <td><strong>{{plugin_id}}</strong></td>
+                </tr>
+                <tr>
+                    <td>Plugin Name</td>
+                    <td>{{plugin_name}}</td>
+                </tr>
+                <tr>
+                    <td>Severity</td>
+                    <td><span style="color: #d32f2f; font-weight: bold;">CRITICAL</span></td>
+                </tr>
+                <tr>
+                    <td>IP Address</td>
+                    <td>{{ip_address}}</td>
+                </tr>
+                <tr>
+                    <td>First Seen</td>
+                    <td>{{first_seen}}</td>
+                </tr>
+                <tr>
+                    <td>Plugin Family</td>
+                    <td>{{plugin_family}}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="impact-box">
+            <h4>🎯 Business Impact Assessment</h4>
+            <p><strong>Why This Matters:</strong></p>
+            <p>Crown Jewel assets are critical to business operations. Based on the Asset Exposure Score of <strong>{{aes}}</strong>, this system:</p>
+            <ul style="margin: 10px 0;">
+                <li>Has extensive network connectivity and exposure</li>
+                <li>Likely contains or processes sensitive data</li>
+                <li>May control critical business functions</li>
+                <li>Could be a pivot point for lateral movement</li>
+            </ul>
+            <p><strong>Potential Impact of Exploitation:</strong></p>
+            <ul style="margin: 10px 0;">
+                <li>Unauthorized access to sensitive systems or data</li>
+                <li>Disruption of critical business services</li>
+                <li>Regulatory compliance violations</li>
+                <li>Reputational damage</li>
+            </ul>
+        </div>
+
+        <div class="action-steps">
+            <h4>🔧 Remediation Actions - Priority Timeline</h4>
+            <ol>
+                <li>
+                    <strong>Within 4 Hours:</strong> Assess current exploitation risk
+                    <ul style="margin: 5px 0;">
+                        <li>Review system logs for signs of compromise</li>
+                        <li>Check for unusual network activity</li>
+                        <li>Verify system integrity</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Within 24 Hours:</strong> Plan and schedule remediation
+                    <ul style="margin: 5px 0;">
+                        <li>Review vendor patch/advisory</li>
+                        <li>Test patch in non-production environment</li>
+                        <li>Schedule emergency maintenance window</li>
+                        <li>Prepare rollback plan</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Within 48 Hours:</strong> Complete remediation
+                    <ul style="margin: 5px 0;">
+                        <li>Apply vendor security update</li>
+                        <li>Implement recommended configuration changes</li>
+                        <li>Verify functionality post-patching</li>
+                        <li>Re-scan to confirm vulnerability closure</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Within 1 Week:</strong> Implement compensating controls
+                    <ul style="margin: 5px 0;">
+                        <li>Review and tighten access controls</li>
+                        <li>Enhance monitoring for this asset</li>
+                        <li>Document remediation actions taken</li>
+                        <li>Brief leadership on resolution</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h3>📋 Change Management</h3>
+            <p>Given the criticality of this asset, follow your organization's change management process:</p>
+            <ul>
+                <li>✓ Create emergency change request (if required)</li>
+                <li>✓ Notify stakeholders of planned maintenance window</li>
+                <li>✓ Ensure backups are current before patching</li>
+                <li>✓ Have rollback procedure ready</li>
+                <li>✓ Test in dev/staging before production (if time permits)</li>
+            </ul>
+        </div>
+
+        <div class="button-group">
+            <a href="https://cloud.tenable.com/vm/#/explore/assets/{{asset_id}}" class="button">
+                View Asset & Vulnerabilities →
+            </a>
+            <a href="https://cloud.tenable.com/vm/#/explore/findings/host-vulnerabilities" class="button button-secondary">
+                View All Vulnerabilities →
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>
+                <strong>Notification Details</strong><br>
+                Alert Rule: {{rule_name}}<br>
+                Triggered: {{sent_at}}<br>
+                Priority: <span style="color: #d32f2f;">CRITICAL</span><br>
+                Throttle: Max 1 alert per hour per asset
+            </p>
+            <p style="margin-top: 15px;">
+                Tenable Exposure Alert Notifier - Automated Crown Jewel Monitoring<br>
+                This is an automated security alert. Contact your security team with questions.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

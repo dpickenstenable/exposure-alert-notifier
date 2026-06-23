@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #d32f2f;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px 20px;
+            background: #ffffff;
+        }
+        .alert-box {
+            background: #fff3cd;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .critical-box {
+            background: #ffebee;
+            border-left: 4px solid #d32f2f;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .metric-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 20px -10px;
+        }
+        .metric {
+            flex: 1;
+            min-width: 150px;
+            margin: 10px;
+            text-align: center;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        .metric-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d32f2f;
+            margin-top: 5px;
+        }
+        .metric-value.high {
+            color: #f57c00;
+        }
+        .info-section {
+            margin: 25px 0;
+        }
+        .info-section h3 {
+            color: #d32f2f;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 10px;
+        }
+        .info-table {
+            width: 100%;
+            margin: 15px 0;
+        }
+        .info-table td {
+            padding: 8px 0;
+            vertical-align: top;
+        }
+        .info-table td:first-child {
+            font-weight: bold;
+            width: 35%;
+            color: #666;
+        }
+        .action-list {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 15px 15px 15px 35px;
+            margin: 20px 0;
+        }
+        .action-list li {
+            margin: 10px 0;
+        }
+        .button {
+            display: inline-block;
+            background: #d32f2f;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚨 CRITICAL ALERT: Actively Exploited Vulnerability</h1>
+        <p>IMMEDIATE ACTION REQUIRED</p>
+    </div>
+
+    <div class="content">
+        <div class="critical-box">
+            <strong>⚠️ CISA KNOWN EXPLOITED VULNERABILITY (KEV)</strong><br>
+            This vulnerability is being actively exploited in the wild. Threat actors are targeting systems with this vulnerability RIGHT NOW.
+        </div>
+
+        <div class="metric-row">
+            <div class="metric">
+                <div class="metric-label">Asset Name</div>
+                <div class="metric-value" style="font-size: 20px;">{{asset_name}}</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">AES Score</div>
+                <div class="metric-value">{{aes}}</div>
+            </div>
+            <div class="metric">
+                <div class="metric-label">Severity</div>
+                <div class="metric-value">CRITICAL</div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>Vulnerability Details</h3>
+            <table class="info-table">
+                <tr>
+                    <td>Plugin ID</td>
+                    <td>{{plugin_id}}</td>
+                </tr>
+                <tr>
+                    <td>Plugin Name</td>
+                    <td>{{plugin_name}}</td>
+                </tr>
+                <tr>
+                    <td>Severity</td>
+                    <td><strong style="color: #d32f2f;">CRITICAL</strong></td>
+                </tr>
+                <tr>
+                    <td>Asset IP</td>
+                    <td>{{ip_address}}</td>
+                </tr>
+                <tr>
+                    <td>First Detected</td>
+                    <td>{{first_seen}}</td>
+                </tr>
+                <tr>
+                    <td>Asset Exposure Score</td>
+                    <td>{{aes}} / 1000</td>
+                </tr>
+                <tr>
+                    <td>Asset Criticality Rating</td>
+                    <td>{{acr}} / 10</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="info-section">
+            <h3>Impact Assessment</h3>
+            <p>This actively exploited vulnerability poses an immediate and severe risk to your organization. Based on the asset's exposure score of <strong>{{aes}}</strong> and its role in your infrastructure, exploitation could result in:</p>
+            <ul>
+                <li><strong>Unauthorized Access:</strong> Attackers may gain privileged access to this system</li>
+                <li><strong>Data Breach:</strong> Sensitive data on this asset may be compromised</li>
+                <li><strong>Lateral Movement:</strong> This asset could become a foothold for broader network compromise</li>
+                <li><strong>Business Disruption:</strong> Critical services may be impacted</li>
+            </ul>
+        </div>
+
+        <div class="info-section">
+            <h3>Required Actions - Complete Within 24 Hours</h3>
+            <ol class="action-list">
+                <li><strong>IMMEDIATE:</strong> Verify if this system shows signs of compromise (review logs for unusual activity)</li>
+                <li><strong>PATCH:</strong> Apply vendor security updates immediately</li>
+                <li><strong>ISOLATE:</strong> If patching cannot be completed within 24 hours, isolate this asset from the network</li>
+                <li><strong>MONITOR:</strong> Implement enhanced monitoring for this asset</li>
+                <li><strong>VERIFY:</strong> Re-scan to confirm vulnerability remediation</li>
+            </ol>
+        </div>
+
+        <div class="alert-box">
+            <strong>⏰ CISA Remediation Deadline:</strong> Federal agencies must remediate CISA KEV vulnerabilities within strict timelines. While you may not be a federal agency, following CISA guidance is considered industry best practice.
+        </div>
+
+        <p style="text-align: center;">
+            <a href="https://cloud.tenable.com/vm/#/explore/assets/{{asset_id}}" class="button">View Asset in Tenable →</a>
+        </p>
+
+        <div class="footer">
+            <p>
+                <strong>Alert Details</strong><br>
+                Rule: {{rule_name}}<br>
+                Sent: {{sent_at}}<br>
+                Priority: CRITICAL
+            </p>
+            <p>
+                This is an automated alert from Tenable Exposure Alert Notifier.<br>
+                Do not reply to this email. Contact your security team for questions.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

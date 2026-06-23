@@ -1,0 +1,169 @@
+# Tenable Exposure Alert Notifier - Configuration Rules
+# This file defines when and how email notifications are sent
+
+# Global Settings
+global:
+  timezone: "America/New_York"
+  rate_limit: 100  # Max emails per day
+  deduplication_window: 3600  # Don't re-alert on same finding within 1 hour (seconds)
+
+# Notification Rules (evaluated in order)
+rules:
+  # Rule 1: CISA KEV - Immediate Critical Alert
+  - name: "CISA KEV Detected"
+    enabled: true
+    priority: critical
+    description: "Alert when CISA Known Exploited Vulnerabilities are detected"
+    conditions:
+      - field: "severity"
+        operator: "in"
+        value: ["critical", "high"]
+      - field: "plugin_name"
+        operator: "contains"
+        value: "CISA"  # Tenable often includes CISA KEV in plugin names
+    actions:
+      - type: "email"
+        recipients: ["security-team@example.com"]  # UPDATE THIS
+        subject: "🚨 CRITICAL: Actively Exploited Vulnerability Detected on {{asset_name}}"
+        template: "cisa_kev_alert"
+        throttle: "none"  # Send immediately, no throttling
+
+  # Rule 2: Crown Jewel Critical Vulnerabilities
+  - name: "Crown Jewel Critical"
+    enabled: true
+    priority: critical
+    description: "Alert when critical vulnerabilities are found on high-value assets (AES > 900)"
+    conditions:
+      - field: "aes"
+        operator: "greater_than"
+        value: 900
+      - field: "severity"
+        operator: "equals"
+        value: "critical"
+    actions:
+      - type: "email"
+        recipients: ["security-team@example.com"]  # UPDATE THIS
+        subject: "⚠️ URGENT: Critical Vulnerability on Crown Jewel {{asset_name}}"
+        template: "crown_jewel_alert"
+        throttle: "1 hour"  # Max 1 email per hour per asset
+
+  # Rule 3: Domain Controller / Exchange Vulnerabilities
+  - name: "Infrastructure Critical"
+    enabled: true
+    priority: critical
+    description: "Alert for critical/high vulnerabilities on Domain Controllers and Exchange servers"
+    conditions:
+      - field: "hostname"
+        operator: "matches"
+        value: "(dc|domain|exchange|mail|email|ad)"  # Regex pattern
+      - field: "severity"
+        operator: "in"
+        value: ["critical", "high"]
+    actions:
+      - type: "email"
+        recipients: ["windows-admins@example.com", "security-team@example.com"]  # UPDATE THIS
+        subject: "⚠️ {{severity}} Vulnerability on Infrastructure: {{asset_name}}"
+        template: "infrastructure_alert"
+        throttle: "2 hours"
+
+  # Rule 4: Production Asset Critical (uses Environment tag from Tag Optimizer)
+  - name: "Production Critical Vulnerabilities"
+    enabled: true
+    priority: high
+    description: "Alert when critical vulnerabilities affect production-tagged assets"
+    conditions:
+      - field: "hostname"
+        operator: "matches"
+        value: "^prod-"  # Assets starting with "prod-"
+      - field: "severity"
+        operator: "equals"
+        value: "critical"
+    actions:
+      - type: "email"
+        recipients: ["devops@example.com", "security-team@example.com"]  # UPDATE THIS
+        subject: "🔴 Critical Vulnerability on Production: {{asset_name}}"
+        template: "production_alert"
+        throttle: "6 hours"
+
+  # Rule 5: High AES Score Assets (top 10)
+  - name: "Top 10 Riskiest Assets"
+    enabled: true
+    priority: high
+    description: "Alert when assets in top 10 by AES have new critical findings"
+    conditions:
+      - field: "aes"
+        operator: "greater_than"
+        value: 850  # Roughly top 10 based on your environment
+      - field: "severity"
+        operator: "equals"
+        value: "critical"
+    actions:
+      - type: "email"
+        recipients: ["security-team@example.com"]  # UPDATE THIS
+        subject: "📊 New Critical Finding on High-Risk Asset: {{asset_name}} (AES: {{aes}})"
+        template: "high_risk_alert"
+        throttle: "daily"
+
+  # Rule 6: SQL Server Vulnerabilities
+  - name: "Database Server Critical"
+    enabled: true
+    priority: high
+    description: "Alert for critical vulnerabilities on database servers"
+    conditions:
+      - field: "hostname"
+        operator: "matches"
+        value: "(sql|mysql|postgres|oracle|db|database)"
+      - field: "severity"
+        operator: "in"
+        value: ["critical", "high"]
+    actions:
+      - type: "email"
+        recipients: ["dba-team@example.com", "security-team@example.com"]  # UPDATE THIS
+        subject: "🗄️ {{severity}} Vulnerability on Database: {{asset_name}}"
+        template: "infrastructure_alert"
+        throttle: "2 hours"
+
+  # Rule 7: Web Application Vulnerabilities (high AES internet-facing)
+  - name: "Web Application Critical"
+    enabled: true
+    priority: high
+    description: "Alert for vulnerabilities on internet-facing web applications"
+    conditions:
+      - field: "asset_class"
+        operator: "equals"
+        value: "APPLICATION"
+      - field: "aes"
+        operator: "greater_than"
+        value: 700
+      - field: "severity"
+        operator: "in"
+        value: ["critical", "high"]
+    actions:
+      - type: "email"
+        recipients: ["webapp-team@example.com", "security-team@example.com"]  # UPDATE THIS
+        subject: "🌐 {{severity}} Vulnerability on Web App: {{asset_name}}"
+        template: "webapp_alert"
+        throttle: "4 hours"
+
+  # Rule 8: Test Rule (for initial testing - disable after verification)
+  - name: "Test Notification"
+    enabled: false  # Set to true only when testing
+    priority: low
+    description: "Simple test rule to verify email functionality"
+    conditions:
+      - field: "severity"
+        operator: "equals"
+        value: "critical"
+    actions:
+      - type: "email"
+        recipients: ["your-email@example.com"]  # UPDATE THIS to your test email
+        subject: "✅ Test Alert from Tenable Exposure Alert Notifier"
+        template: "test_alert"
+        throttle: "none"
+
+# Notes:
+# - Update all "recipients" fields with your actual email addresses
+# - Start with "Test Notification" rule enabled to verify SMTP works
+# - Enable other rules after successful test
+# - Add/modify rules as needed for your environment
+# - Use throttle: "none" sparingly (only for truly critical alerts)
