@@ -1,6 +1,14 @@
 # Tenable Exposure Alert Notifier - Configuration
 
-This directory contains the configuration for your Tenable email notification system.
+**Email notification agent for Tenable VM with fully customizable alert rules, SMTPS security, and professional HTML templates**
+
+## 🚀 New User? Start Here
+
+**[→ Installation & Usage Guide (INSTALL.md)](INSTALL.md)** - Complete walkthrough for installing and running this agent in Claude Code
+
+Already installed? Continue with Quick Start below.
+
+---
 
 ## 📁 Files
 
@@ -60,10 +68,19 @@ By default, most rules are enabled except the test rule. To enable/disable:
 
 ### Step 5: Run the Notifier
 
+Open Claude Code and use natural language:
+
 ```
-In Claude Code:
-> Run the Exposure Alert Notifier
+Run the Exposure Alert Notifier
 ```
+
+**Or be more specific:**
+```
+Use the exposure-alert-notifier agent to check for critical vulnerabilities 
+and send alerts based on my notification rules
+```
+
+> **Note**: You interact with the agent using natural language in Claude Code. Claude Code automatically handles the agent invocation - you don't need to type any JavaScript code yourself.
 
 The agent will:
 1. Connect to Tenable
