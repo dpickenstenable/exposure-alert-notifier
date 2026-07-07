@@ -191,7 +191,7 @@ python3 ~/.tenable-alerts/test_smtp.py
 python3 ~/.tenable-alerts/test_one_alert.py
 
 # Run full notifier
-# In Claude Code: "Run the Exposure Alert Notifier"
+# In Claude Code: "/exposure-alert-notifier"
 ```
 
 ---

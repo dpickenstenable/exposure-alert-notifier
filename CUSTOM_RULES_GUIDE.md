@@ -12,7 +12,7 @@ The Exposure Alert Notifier is **completely customizable**. You can create any t
 - WHEN it sends (throttle/schedule)
 - HOW it looks (email template)
 
-**The agent just evaluates your rules and sends emails when conditions match.**
+**The skill just evaluates your rules and sends emails when conditions match.**
 
 ---
 
@@ -466,7 +466,7 @@ If your assets have an "Owner" tag with email addresses:
 recipients: ["{{owner_email}}"]
 ```
 
-The agent will look up the asset's "Owner" tag value and send to that email.
+The skill will look up the asset's "Owner" tag value and send to that email.
 
 ### Multiple Recipients
 
@@ -554,7 +554,7 @@ Set environment variable to see what WOULD be sent without actually sending:
 
 ```bash
 export ALERT_DRY_RUN="true"
-# Run the notifier - it will show what would be sent without sending
+# Invoke the skill - it will show what would be sent without sending
 ```
 
 ---
@@ -694,6 +694,6 @@ Create multiple rules that build on each other:
 3. **Update recipients** to your team emails
 4. **Add to `~/.tenable-alerts/rules.yaml`**
 5. **Test** with the test script
-6. **Enable** and run the notifier
+6. **Enable** and invoke the skill
 
 **The sky's the limit - if you can query it in Tenable, you can alert on it!**

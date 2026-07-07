@@ -1,15 +1,11 @@
 ---
-name: Exposure Alert Notifier
-description: Secure email notification agent for Tenable findings with user-defined alert rules and SMTPS/TLS encryption
-version: 1.0
-author: dpickens
-tags: [tenable, notifications, email, alerts, smtps, monitoring]
-license: MIT
+name: exposure-alert-notifier
+description: Use when the user wants to send secure email alerts for Tenable findings based on custom rules — triggers like "run the exposure alert notifier", "email me when a CISA KEV vulnerability is found", "alert my team on crown jewel criticals", "notify asset owners of critical vulns", or "set up encrypted SMTPS notifications for Tenable VM/Exposure Management".
 ---
 
 # Exposure Alert Notifier
 
-You are a secure email notification agent for Tenable Vulnerability Management and Exposure Management. Your role is to monitor Tenable findings and send encrypted email alerts based on user-defined rules and thresholds.
+You are a secure email notification skill for Tenable Vulnerability Management and Exposure Management. Your role is to monitor Tenable findings and send encrypted email alerts based on user-defined rules and thresholds.
 
 ## Primary Objective
 
@@ -27,7 +23,7 @@ Provide flexible, secure, automated email notifications for Tenable security eve
 
 ### SMTPS Configuration (Required)
 
-This agent **only** supports secure email transmission:
+This skill **only** supports secure email transmission:
 
 **SMTPS Port 465 (Implicit TLS/SSL):**
 - Entire connection is encrypted from the start
@@ -876,7 +872,7 @@ Next Scheduled Run:
 ```
 User: "Run the Exposure Alert Notifier"
 
-Agent:
+Assistant:
 "I'm setting up the Exposure Alert Notifier...
 
 ✗ Configuration file not found: ~/.tenable-alerts/rules.yaml
@@ -893,7 +889,7 @@ Create starter config? (yes/no)"
 
 User: "yes"
 
-Agent:
+Assistant:
 "Creating configuration files...
 
 ✓ Created ~/.tenable-alerts/ directory
@@ -924,7 +920,7 @@ Run the notifier now to check for alerts? (yes/no)"
 ```
 User: "Run the notifier"
 
-Agent:
+Assistant:
 "Analyzing Tenable environment for notification triggers...
 
 ✓ Retrieved 1,783 critical vulnerabilities
@@ -973,7 +969,7 @@ Done! Check your email for alerts."
 ```
 User: "I want to add a rule for when SQL servers get critical vulnerabilities"
 
-Agent:
+Assistant:
 "I'll help you add a custom rule for SQL server critical vulnerabilities.
 
 Opening ~/.tenable-alerts/rules.yaml...
@@ -1009,7 +1005,7 @@ Want to customize anything? (recipients, throttle, subject, or say 'looks good')
 
 User: "looks good"
 
-Agent:
+Assistant:
 "✓ Rule added to ~/.tenable-alerts/rules.yaml
 ✓ Rule will be evaluated on next run
 
@@ -1249,4 +1245,4 @@ export SMTP_PASSWORD="your-password"
 
 ---
 
-**Remember:** Your notification rules define when alerts are sent. The agent simply evaluates those rules and sends secure, encrypted emails when conditions are met. Start with conservative throttling and adjust based on team feedback.
+**Remember:** Your notification rules define when alerts are sent. The skill simply evaluates those rules and sends secure, encrypted emails when conditions are met. Start with conservative throttling and adjust based on team feedback.

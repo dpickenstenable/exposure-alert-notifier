@@ -1,10 +1,10 @@
 # Tenable Exposure Alert Notifier - Configuration
 
-**Email notification agent for Tenable VM with fully customizable alert rules, SMTPS security, and professional HTML templates**
+**Email notification skill for Tenable VM with fully customizable alert rules, SMTPS security, and professional HTML templates**
 
 ## 🚀 New User? Start Here
 
-**[→ Installation & Usage Guide (INSTALL.md)](INSTALL.md)** - Complete walkthrough for installing and running this agent in Claude Code
+**[→ Installation & Usage Guide (INSTALL.md)](INSTALL.md)** - Complete walkthrough for installing and invoking this skill in Claude Code
 
 Already installed? Continue with Quick Start below.
 
@@ -66,23 +66,23 @@ By default, most rules are enabled except the test rule. To enable/disable:
   enabled: true   # true = enabled, false = disabled
 ```
 
-### Step 5: Run the Notifier
+### Step 5: Invoke the Skill
 
-Open Claude Code and use natural language:
+Open Claude Code and invoke via `/exposure-alert-notifier`, or use natural language:
 
 ```
-Run the Exposure Alert Notifier
+/exposure-alert-notifier
 ```
 
 **Or be more specific:**
 ```
-Use the exposure-alert-notifier agent to check for critical vulnerabilities 
+Use the exposure-alert-notifier skill to check for critical vulnerabilities 
 and send alerts based on my notification rules
 ```
 
-> **Note**: You interact with the agent using natural language in Claude Code. Claude Code automatically handles the agent invocation - you don't need to type any JavaScript code yourself.
+> **Note**: You invoke the skill via `/exposure-alert-notifier` or natural language in Claude Code.
 
-The agent will:
+The skill will:
 1. Connect to Tenable
 2. Retrieve vulnerability data
 3. Evaluate rules
@@ -158,7 +158,7 @@ source ~/.bashrc  # or ~/.zshrc
 - Check that rules are enabled: `enabled: true`
 - Verify rule conditions match your data
 - Check `notification_history.json` to see if notifications were throttled
-- Review agent output for rule evaluation results
+- Review the skill's output for rule evaluation results
 
 ## 📊 Monitoring
 
@@ -197,7 +197,7 @@ cat ~/.tenable-alerts/rules.yaml
 
 - **Gmail App Passwords:** https://myaccount.google.com/apppasswords
 - **Tenable API:** Check MCP Server is running or Direct API credentials are set
-- **Agent Issues:** Run with verbose logging to see rule evaluation details
+- **Skill Issues:** Invoke with verbose logging to see rule evaluation details
 
 ---
 
