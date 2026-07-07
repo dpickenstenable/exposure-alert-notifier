@@ -1,6 +1,6 @@
 # Installation & Usage Guide
 
-Complete guide for installing and running the Exposure Alert Notifier agent in Claude Code.
+Complete guide for installing and invoking the Exposure Alert Notifier skill in Claude Code.
 
 ## What You Need
 
@@ -12,27 +12,26 @@ Complete guide for installing and running the Exposure Alert Notifier agent in C
 
 ### Option 1: Install from Repository (Recommended)
 
-If this agent is available in the claude-gsd repository:
+If this skill is available in the claude-gsd repository:
 
 ```bash
 # From Claude Code prompt
 /install exposure-alert-notifier
 ```
 
-The agent will be automatically installed to `~/.claude/agents/`
+The skill will be automatically installed to `~/.claude/skills/exposure-alert-notifier/`
 
 ### Option 2: Manual Installation
 
 1. Clone or download this repository:
    ```bash
-   cd ~/.claude/agents
    git clone https://github.com/dpickenstenable/exposure-alert-notifier.git
    ```
 
-2. Copy the agent definition file:
+2. Copy the entire skill directory into your Claude Code skills directory so that `~/.claude/skills/exposure-alert-notifier/SKILL.md` exists:
    ```bash
-   cp exposure-alert-notifier/exposure-alert-notifier.md ~/.claude/agents/
-   cp exposure-alert-notifier/tenable-exposure-alert-notifier.md ~/.claude/agents/
+   mkdir -p ~/.claude/skills/exposure-alert-notifier
+   cp exposure-alert-notifier/exposure-alert-notifier/* ~/.claude/skills/exposure-alert-notifier/
    ```
 
 3. Set up configuration directory:
@@ -41,11 +40,12 @@ The agent will be automatically installed to `~/.claude/agents/`
    cp exposure-alert-notifier/rules.yaml ~/.tenable-alerts/
    cp exposure-alert-notifier/templates/* ~/.tenable-alerts/templates/
    cp exposure-alert-notifier/test_smtp.py ~/.tenable-alerts/
+   cp exposure-alert-notifier/test_one_alert.py ~/.tenable-alerts/
    ```
 
 4. Verify installation:
    ```bash
-   ls ~/.claude/agents/exposure-alert-notifier.md
+   ls ~/.claude/skills/exposure-alert-notifier/SKILL.md
    ls ~/.tenable-alerts/rules.yaml
    ```
 
@@ -105,11 +105,11 @@ enabled: true   # or false to disable
 
 ### Step 3: Configure Tenable Access
 
-The agent needs access to your Tenable data. Choose one method:
+The skill needs access to your Tenable data. Choose one method:
 
 #### Option A: Using Tenable MCP Server (Easiest for repeated use)
 
-If you have Tenable MCP server configured in `~/.claude/config.json`, the agent will automatically use it.
+If you have Tenable MCP server configured in `~/.claude/config.json`, the skill will automatically use it.
 
 Verify MCP connection:
 ```bash
@@ -119,7 +119,7 @@ Check if my Tenable MCP server is connected
 
 #### Option B: Using Tenable API Credentials
 
-The agent will prompt you for credentials if MCP is not available:
+The skill will prompt you for credentials if MCP is not available:
 - Tenable Access Key
 - Tenable Secret Key
 - Tenable URL (e.g., https://cloud.tenable.com)
@@ -131,9 +131,9 @@ The agent will prompt you for credentials if MCP is not available:
 4. Permissions: Read Scans, Read Assets, Read Vulnerabilities
 5. Copy Access Key and Secret Key
 
-## How to Run the Agent
+## How to Invoke the Skill
 
-The agent runs **inside Claude Code** conversations using natural language.
+The skill runs **inside Claude Code** conversations, invoked via `/exposure-alert-notifier` or natural language.
 
 ### Step 1: Start Claude Code
 
@@ -142,32 +142,24 @@ Open Claude Code in your preferred interface:
 - **Desktop**: Launch the Claude Code app
 - **Web**: Visit claude.ai/code
 
-### Step 2: Run the Agent
+### Step 2: Invoke the Skill
 
-In the Claude Code conversation, use natural language:
+In the Claude Code conversation, invoke the skill via `/exposure-alert-notifier`, or use natural language:
 
 ```
-Run the Exposure Alert Notifier to check for critical vulnerabilities
+/exposure-alert-notifier check for critical vulnerabilities
 ```
 
 Or be more specific:
 
 ```
-Use the exposure-alert-notifier agent to evaluate all notification rules 
+Use the exposure-alert-notifier skill to evaluate all notification rules 
 and send alerts for any critical findings
-```
-
-**Behind the scenes**, Claude Code executes:
-```javascript
-Agent({
-  subagent_type: "exposure-alert-notifier",
-  prompt: "Evaluate notification rules and send alerts"
-})
 ```
 
 ### Using Opus Model for More Thorough Analysis
 
-By default, agents run with the Sonnet model. For more comprehensive, thorough analysis, you can upgrade to the **Opus model with high effort**.
+By default, the skill runs with the Sonnet model. For more comprehensive, thorough analysis, you can upgrade to the **Opus model with high effort**.
 
 **When to use Opus:**
 - Monitoring critical assets, high-value environments, CISA KEV alerts, crown jewel protection, executive visibility
@@ -178,12 +170,12 @@ By default, agents run with the Sonnet model. For more comprehensive, thorough a
 
 **How to use Opus:**
 
-In your Claude Code conversation, specify the model before invoking the agent:
+In your Claude Code conversation, specify the model before invoking the skill:
 
 ```
 Switch to Opus model
 
-Then run the Exposure Alert Notifier with comprehensive rule evaluation
+Then invoke the Exposure Alert Notifier with comprehensive rule evaluation
 ```
 
 **Or use the direct command:**
@@ -191,7 +183,7 @@ Then run the Exposure Alert Notifier with comprehensive rule evaluation
 ```
 /model opus
 
-Run the Exposure Alert Notifier with comprehensive rule evaluation
+Invoke the Exposure Alert Notifier with comprehensive rule evaluation
 ```
 
 **What changes with Opus + high effort:**
@@ -220,11 +212,11 @@ Run the Exposure Alert Notifier with comprehensive rule evaluation
 
 ### Output Files
 
-The agent creates/updates these files in `~/.tenable-alerts/`:
+The skill creates/updates these files in `~/.tenable-alerts/`:
 
 - **`notification_history.json`** - Log of all sent notifications
 - **`last_state.json`** - Previous state for change detection
-- **`*.log`** - Agent execution logs (optional)
+- **`*.log`** - Skill execution logs (optional)
 
 ## Complete Example Walkthrough
 
@@ -235,9 +227,9 @@ The agent creates/updates these files in `~/.tenable-alerts/`:
 claude
 ```
 
-**Step 2**: Run the agent
+**Step 2**: Invoke the skill
 ```
-Good morning! Please run the Exposure Alert Notifier to check 
+Good morning! Please invoke the Exposure Alert Notifier to check 
 for any critical vulnerabilities that appeared overnight.
 
 Focus on:
@@ -246,7 +238,7 @@ Focus on:
 - Production environment criticals
 ```
 
-**Step 3**: Agent execution (automatic)
+**Step 3**: Skill execution (automatic)
 - Connects to Tenable
 - Evaluates 8 notification rules
 - Identifies 2 matching conditions
@@ -268,28 +260,28 @@ Show me the notification history from today
 ### Custom Rule Evaluation
 
 ```
-Run the Exposure Alert Notifier, but only evaluate the "CISA KEV" 
+Invoke the Exposure Alert Notifier, but only evaluate the "CISA KEV" 
 and "Crown Jewel" rules. Skip the others for now.
 ```
 
 ### Test Mode (No Emails Sent)
 
 ```
-Run the Exposure Alert Notifier in test mode - evaluate all rules 
+Invoke the Exposure Alert Notifier in test mode - evaluate all rules 
 but don't actually send any emails. Just show me what would trigger.
 ```
 
 ### Specific Asset Groups
 
 ```
-Run the Exposure Alert Notifier focusing only on assets tagged 
+Invoke the Exposure Alert Notifier focusing only on assets tagged 
 "production" with AES scores above 800.
 ```
 
 ### Custom Throttling
 
 ```
-Run the Exposure Alert Notifier with a 24-hour throttle period 
+Invoke the Exposure Alert Notifier with a 24-hour throttle period 
 to prevent duplicate alerts for the same findings.
 ```
 
@@ -303,21 +295,21 @@ Schedule daily checks:
 Schedule the Exposure Alert Notifier to run every day at 8:00 AM
 ```
 
-Claude Code will create a cron job that runs the agent automatically.
+Claude Code will create a cron job that invokes the skill automatically.
 
 ### Option 2: System Cron
 
 Add to your crontab:
 ```bash
 # Run daily at 8 AM
-0 8 * * * /usr/local/bin/claude -c "Run Exposure Alert Notifier" >> ~/.tenable-alerts/cron.log 2>&1
+0 8 * * * /usr/local/bin/claude -c "/exposure-alert-notifier" >> ~/.tenable-alerts/cron.log 2>&1
 ```
 
 ### Option 3: Manual Runs
 
-Just run it whenever needed from Claude Code:
+Just invoke it whenever needed from Claude Code:
 ```
-Run the Exposure Alert Notifier now
+/exposure-alert-notifier
 ```
 
 ## Customizing Notification Rules
@@ -363,19 +355,19 @@ Basic rule structure in `rules.yaml`:
 
 ## Troubleshooting
 
-### "Agent not found" or "Unknown subagent_type"
+### "Skill not found" or "Unknown skill"
 
-**Problem**: The agent isn't installed correctly
+**Problem**: The skill isn't installed correctly
 
 **Solution**:
 ```bash
 # Verify installation
-ls -la ~/.claude/agents/exposure-alert-notifier.md
+ls -la ~/.claude/skills/exposure-alert-notifier/SKILL.md
 
 # If missing, reinstall
-cd ~/.claude/agents
 git clone https://github.com/dpickenstenable/exposure-alert-notifier.git
-cp exposure-alert-notifier/exposure-alert-notifier.md .
+mkdir -p ~/.claude/skills/exposure-alert-notifier
+cp exposure-alert-notifier/exposure-alert-notifier/* ~/.claude/skills/exposure-alert-notifier/
 ```
 
 ### "SMTP Authentication Failed"
@@ -432,7 +424,7 @@ smtp:
    cat ~/.tenable-alerts/notification_history.json | jq
    ```
 4. Look for throttling (same finding within throttle period)
-5. Run agent with verbose output to see rule evaluation
+5. Invoke the skill with verbose output to see rule evaluation
 
 ### "Tenable API Authentication Failed"
 
@@ -495,7 +487,7 @@ Each sent email is logged with:
 ### Best Practices
 
 - Use read-only Tenable API keys
-- Create dedicated App Password for this agent
+- Create dedicated App Password for this skill
 - Rotate credentials every 90 days
 - Restrict `rules.yaml` permissions: `chmod 600 ~/.tenable-alerts/rules.yaml`
 - Use allowlist for recipient email addresses
@@ -529,12 +521,13 @@ source ~/.bashrc  # or ~/.zshrc
 ### Files & Directories
 
 ```
-~/.claude/agents/
-├── exposure-alert-notifier.md        # Main agent definition
+~/.claude/skills/exposure-alert-notifier/
+├── SKILL.md                          # Main skill definition
 
 ~/.tenable-alerts/
 ├── rules.yaml                        # Notification rules configuration
 ├── test_smtp.py                      # SMTP connection test script
+├── test_one_alert.py                 # Single-alert test script
 ├── notification_history.json         # Sent notifications log (auto-created)
 ├── last_state.json                   # State tracking (auto-created)
 └── templates/
@@ -577,7 +570,7 @@ nano ~/.tenable-alerts/rules.yaml
 
 # Test changes without sending emails
 # In Claude Code:
-Run Exposure Alert Notifier in test mode to validate new rules
+Invoke Exposure Alert Notifier in test mode to validate new rules
 ```
 
 ## Regular Maintenance Schedule
@@ -620,7 +613,6 @@ Run Exposure Alert Notifier in test mode to validate new rules
 - Adjust throttle periods based on your needs
 
 ❌ **DON'T**:
-- Try to run the JavaScript `Agent()` code yourself - let Claude Code handle it
 - Use your regular Gmail password (it won't work)
 - Set throttle periods too short (causes spam)
 - Ignore notification history (leads to alert fatigue)
@@ -632,6 +624,6 @@ Run Exposure Alert Notifier in test mode to validate new rules
 
 1. Generate Gmail App Password
 2. Test SMTP: `python3 ~/.tenable-alerts/test_smtp.py`
-3. Open Claude Code and say: `"Run the Exposure Alert Notifier"`
+3. Open Claude Code and invoke: `/exposure-alert-notifier`
 
-The agent will handle the rest!
+The skill will handle the rest!
