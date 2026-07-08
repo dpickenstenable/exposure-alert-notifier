@@ -1,12 +1,41 @@
-# Tenable Exposure Alert Notifier - Configuration
+# Tenable Exposure Alert Notifier
 
 **Email notification skill for Tenable VM with fully customizable alert rules, SMTPS security, and professional HTML templates**
 
-## 🚀 New User? Start Here
+## 📦 Installation
 
-**[→ Installation & Usage Guide (INSTALL.md)](INSTALL.md)** - Complete walkthrough for installing and invoking this skill in Claude Code
+This is a Claude Code skill. Install it by copying it into your Claude Code skills directory so that `~/.claude/skills/exposure-alert-notifier/SKILL.md` exists.
 
-Already installed? Continue with Quick Start below.
+**Prerequisites:**
+- Claude Code (CLI, desktop, or web at claude.ai/code)
+- Tenable access via the Tenable MCP server or Tenable API keys (see Configuring Tenable Access below)
+- A Gmail account with an App Password for sending emails (see Quick Start below)
+
+```bash
+# 1. Clone this repository
+git clone https://github.com/dpickenstenable/exposure-alert-notifier.git
+
+# 2. Copy the skill so that ~/.claude/skills/exposure-alert-notifier/SKILL.md exists
+mkdir -p ~/.claude/skills/exposure-alert-notifier
+cp -r exposure-alert-notifier/exposure-alert-notifier/* ~/.claude/skills/exposure-alert-notifier/
+
+# 3. Verify
+ls ~/.claude/skills/exposure-alert-notifier/SKILL.md
+```
+
+Restart Claude Code (or start a new session) so it picks up the new skill.
+
+**Set up the runtime config directory** (rules, templates, and test scripts live in `~/.tenable-alerts/`):
+
+```bash
+mkdir -p ~/.tenable-alerts/templates
+cp exposure-alert-notifier/rules.yaml ~/.tenable-alerts/
+cp exposure-alert-notifier/templates/* ~/.tenable-alerts/templates/
+cp exposure-alert-notifier/test_smtp.py ~/.tenable-alerts/
+cp exposure-alert-notifier/test_one_alert.py ~/.tenable-alerts/
+```
+
+See the Quick Start, Environment Variables, and Configuring Tenable Access sections below to finish setup.
 
 ---
 
@@ -122,12 +151,30 @@ export SMTP_USE_SSL="true"
 export SMTP_USERNAME="dpickens@tenable.com"
 export SMTP_PASSWORD="your-16-char-app-password"
 export SMTP_FROM="dpickens@tenable.com"
+
+# Tenable API credentials (only needed if not using the Tenable MCP server)
+export TENABLE_ACCESS_KEY="your-access-key"
+export TENABLE_SECRET_KEY="your-secret-key"
+export TENABLE_URL="https://cloud.tenable.com"
 ```
 
 Reload shell:
 ```bash
 source ~/.bashrc  # or ~/.zshrc
 ```
+
+## 🔌 Configuring Tenable Access
+
+The skill needs access to your Tenable data. Choose one method:
+
+**Option A — Tenable MCP Server (easiest for repeated use):** If the Tenable MCP server is configured in `~/.claude/config.json`, the skill uses it automatically.
+
+**Option B — Tenable API credentials:** The skill prompts for credentials if MCP is not available (or set the `TENABLE_*` environment variables above). To generate API keys:
+1. Login to Tenable.io → Settings → My Account → API Keys
+2. Click "Generate API Key"
+3. Name it "Exposure Alert Notifier"
+4. Grant read permissions (Read Scans, Read Assets, Read Vulnerabilities)
+5. Copy the Access Key and Secret Key
 
 ## 🔒 Security
 
@@ -147,7 +194,14 @@ source ~/.bashrc  # or ~/.zshrc
 ### "Connection Refused"
 - Check firewall allows outbound port 465
 - Try: `telnet smtp.gmail.com 465`
-- If blocked, try port 587 with STARTTLS instead
+- If blocked, use port 587 with STARTTLS instead by editing `~/.tenable-alerts/rules.yaml`:
+  ```yaml
+  smtp:
+    host: "smtp.gmail.com"
+    port: 587
+    use_ssl: false
+    use_starttls: true
+  ```
 
 ### "Emails Going to Spam"
 - Add sender (dpickens@tenable.com) to your contacts
